@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>言の葉トリップ</title>
+    <meta name="description" content="言葉の連想を辿って旅する Web アプリ。">
+    <link rel="canonical" href="https://www.dozingwhale.net/kotonoha-trip/">
+    <meta property="og:url" content="https://www.dozingwhale.net/kotonoha-trip/">
+    <meta property="og:site_name" content="言の葉トリップ">
+    <meta property="og:title" content="言の葉トリップ">
+    <meta property="og:description" content="言葉の連想を辿って旅する Web アプリ。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://www.dozingwhale.net/kotonoha-trip/ogp.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="言の葉トリップ">
+    <meta name="twitter:description" content="言葉の連想を辿って旅する Web アプリ。">
+    <meta name="twitter:image" content="https://www.dozingwhale.net/kotonoha-trip/ogp.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "言の葉トリップ",
+        "alternateName": "Kotonoha Trip",
+        "url": "https://www.dozingwhale.net/kotonoha-trip/",
+        "description": "言葉の連想を辿って旅する Web アプリ。",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "All",
+        "inLanguage": ["ja", "en"],
+        "image": "https://www.dozingwhale.net/kotonoha-trip/ogp.png",
+        "author": {
+            "@type": "Organization",
+            "name": "DOZING WHALE",
+            "url": "https://www.dozingwhale.net/"
+        }
+    }
+    </script>
+    <meta name="theme-color" content="#020813">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020813'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%237ee8ff' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%237ee8ff' stroke-opacity='0.7' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%237ee8ff'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <!-- Main Canvas -->
+        <canvas id="trip-canvas" lang="ja"></canvas>
+
+        <!-- Top Header Bar -->
+        <header id="app-header">
+            <div class="header-top">
+                <a class="brand" id="brand-logo" href="./" title="トップへ戻る">
+                    <span class="brand-title" id="brand-title">言の葉トリップ</span>
+                </a>
+
+                <div class="search-wrapper">
+                    <div class="search-bar">
+                        <input type="text" id="word-search" placeholder="言葉を検索..." autocomplete="off" aria-label="言葉を検索">
+                        <button id="search-clear" class="search-clear hidden" type="button" aria-label="入力をクリア">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button id="search-button" class="search-icon-btn" type="button" aria-label="検索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7.5"></circle>
+                                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <ul id="search-suggestions" class="suggestions-list hidden" role="listbox"></ul>
+                </div>
+
+                <div class="header-actions">
+                    <button id="random-btn" class="icon-btn" title="ランダムな言葉へ (Space)" aria-label="ランダムな言葉へ">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                        <span class="btn-label" id="random-label">ランダム</span>
+                    </button>
+                    <button id="share-btn" class="icon-btn" title="辿った言葉を共有" aria-label="辿った言葉を共有">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        <span class="btn-label" id="share-label">共有</span>
+                    </button>
+                    <button id="lang-btn" class="icon-btn lang-btn" type="button" title="Switch to English" aria-label="Switch to English">EN</button>
+                    <button id="sound-btn" class="icon-btn active" title="サウンド切替" aria-label="サウンド切替" aria-pressed="true">
+                        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Journey History (Clickable Breadcrumb Trail) -->
+            <nav id="history-bar" class="history-bar empty" aria-label="辿った言葉">
+                <div id="history-chain" class="history-chain"></div>
+            </nav>
+        </header>
+
+        <!-- Current Focal Word Caption (Bottom Center) -->
+        <div id="focal-caption" class="focal-caption hidden">
+            <a id="focal-caption-link" class="focal-caption-word" href="#" target="_blank" rel="noopener noreferrer" title="Wikipediaで詳しく見る">
+                <span id="focal-caption-word"></span>
+                <svg class="external-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <div class="focal-caption-def" id="focal-caption-def"></div>
+        </div>
+
+        <!-- Bottom Footer: Brand (Center) & Wikipedia Attribution (Right) -->
+        <footer class="site-footer">
+            <span class="footer-spacer" aria-hidden="true"></span>
+            <span class="footer-copy">© <span id="footer-year">2026</span> <a class="footer-brand" href="https://www.dozingwhale.net/" target="_blank" rel="noopener noreferrer">DOZING WHALE</a></span>
+            <span class="footer-credit">
+                <span id="footer-source-prefix">出典:</span> <a id="footer-wiki-link" href="https://ja.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+                (<a id="footer-cc-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)
+            </span>
+        </footer>
+
+        <!-- Hover Tooltip -->
+        <div id="tooltip" class="tooltip" role="tooltip">
+            <div class="tooltip-header">
+                <span class="tooltip-word" id="tooltip-word"></span>
+                <span class="tooltip-badge" id="tooltip-badge"></span>
+            </div>
+            <p class="tooltip-def" id="tooltip-def"></p>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <!-- Share Modal -->
+        <div id="share-modal" class="share-modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+            <div class="share-backdrop" id="share-backdrop"></div>
+            <div class="share-card">
+                <div class="share-card-header">
+                    <h2 id="share-modal-title" class="share-card-title">辿った言葉を共有</h2>
+                    <button id="share-close-btn" class="share-close-btn" type="button" aria-label="閉じる">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="share-preview">
+                    <p id="share-trail-text" class="share-trail-text"></p>
+                    <p id="share-url-text" class="share-url-text"></p>
+                </div>
+                <div class="share-actions">
+                    <a id="share-x-btn" class="share-action-btn share-x-btn" href="#" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span id="share-x-label">X でポスト</span>
+                    </a>
+                    <button id="share-copy-trail-btn" class="share-action-btn primary" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span id="share-copy-trail-label">辿った言葉と URL をコピー</span>
+                    </button>
+                    <button id="share-copy-url-btn" class="share-action-btn" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <span id="share-copy-url-label">URL だけコピー</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Initial Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-ripple">
+                <span></span>
+                <span></span>
+            </div>
+            <h1 class="loading-title" id="loading-title">言の葉トリップ</h1>
+            <p id="loading-status" class="loading-status">読み込み中...</p>
+            <div class="loading-bar-track">
+                <div id="loading-bar-fill" class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <p style="padding:2rem;text-align:center;color:#eaf6ff;font-family:sans-serif;">
+            言の葉トリップは、言葉の連想を辿って旅する Web アプリです。ご利用には JavaScript を有効にしてください。
+        </p>
+    </noscript>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "kotonoha-trip",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "www.dozingwhale.net/kotonoha-trip*",
+      "zone_name": "dozingwhale.net"
+    }
+  ]
+}
