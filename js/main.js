@@ -555,10 +555,8 @@ async function init() {
     stage.start();
     setupEvents();
 
-    const t = getMessages(currentLang);
     const urlWord = getInitialWordFromUrl();
     const initialWord = urlWord || wiki.pickRandomWord();
-    ui.setLoadingProgress(55, t.loading);
     const loaded = await diveTo(initialWord, { isNewSearch: true, silent: true, replaceUrl: true });
     // If a shared URL word could not be resolved, fall back to a random word so the stage is never empty
     if (!loaded && urlWord) {
@@ -566,8 +564,7 @@ async function init() {
     }
     // Prefill random word pool in the background after initial load
     wiki.refillRandomPool(currentLang);
-    ui.setLoadingProgress(100);
-    setTimeout(() => ui.hideLoadingOverlay(), 180);
+    ui.hideLoadingOverlay();
 }
 
 init();

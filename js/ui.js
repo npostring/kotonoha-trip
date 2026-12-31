@@ -19,8 +19,6 @@ export function createUIController({ getLang, onSelectHistory, onSelectSuggestio
     const toastEl = document.getElementById('toast');
     const suggestionsEl = document.getElementById('search-suggestions');
     const loadingOverlay = document.getElementById('loading-overlay');
-    const loadingStatus = document.getElementById('loading-status');
-    const loadingBarFill = document.getElementById('loading-bar-fill');
     const shareModal = document.getElementById('share-modal');
     const shareBackdrop = document.getElementById('share-backdrop');
     const shareCloseBtn = document.getElementById('share-close-btn');
@@ -297,13 +295,11 @@ export function createUIController({ getLang, onSelectHistory, onSelectSuggestio
         return currentSuggestions[selectedSuggestionIdx] || null;
     }
 
-    function setLoadingProgress(percent, text) {
-        if (text) loadingStatus.textContent = text;
-        loadingBarFill.style.width = `${percent}%`;
-    }
-
     function hideLoadingOverlay() {
         loadingOverlay.classList.add('fade-out');
+        loadingOverlay.addEventListener('transitionend', () => {
+            loadingOverlay.classList.add('hidden');
+        }, { once: true });
     }
 
     async function copyToClipboard(text, successMsg) {
@@ -383,7 +379,6 @@ export function createUIController({ getLang, onSelectHistory, onSelectSuggestio
         renderSuggestions,
         moveSuggestionSelection,
         getSelectedSuggestion,
-        setLoadingProgress,
         hideLoadingOverlay,
         openShareModal,
         closeShareModal,

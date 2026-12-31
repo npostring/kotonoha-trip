@@ -784,16 +784,17 @@ html, body {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 1.5px solid rgba(126, 232, 255, 0.6);
-    animation: rippleOut 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    border: 1.5px solid rgba(126, 232, 255, 0.65);
+    animation: rippleOut 2.0s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
 }
 
 .loading-ripple span:nth-child(2) {
-    animation-delay: 1.2s;
+    animation-delay: 1.0s;
 }
 
 @keyframes rippleOut {
-    0% { transform: scale(0.2); opacity: 0.9; }
+    0% { transform: scale(0.15); opacity: 0; }
+    18% { opacity: 0.85; }
     100% { transform: scale(1.4); opacity: 0; }
 }
 
@@ -810,23 +811,6 @@ html, body {
     font-size: 0.82rem;
     color: var(--text-sub);
     letter-spacing: 0.1em;
-}
-
-.loading-bar-track {
-    width: 220px;
-    height: 2px;
-    background: rgba(175, 224, 255, 0.14);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 4px;
-}
-
-.loading-bar-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, rgba(126, 232, 255, 0.4), #7ee8ff);
-    box-shadow: 0 0 12px var(--accent);
-    transition: width 0.25s ease;
 }
 
 /* --- Responsive --- */
@@ -900,14 +884,5 @@ html, body {
     }
     .footer-spacer {
         display: none;
-    }
-}
-
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
     }
 }
