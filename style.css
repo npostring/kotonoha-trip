@@ -708,6 +708,7 @@ html, body {
     font-size: 0.92rem;
     line-height: 1.65;
     color: var(--text-main);
+    white-space: pre-line;
     word-break: break-word;
     margin-bottom: 6px;
     user-select: text;

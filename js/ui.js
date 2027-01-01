@@ -327,16 +327,17 @@ export function createUIController({ getLang, onSelectHistory, onSelectSuggestio
     function openShareModal() {
         if (!journeyHistory.length) return;
         const t = getMessages(getLang());
-        const trail = journeyHistory.map(h => h.display).join(' › ');
+        const trail = journeyHistory.map(h => h.display).join(' ─ ');
         const url = window.location.href;
-        const postText = `${trail}\n${t.hashtag}`;
+        const postText = `${trail}\n\n${t.sharePrompt}\n${t.hashtag}`;
+        const fullText = `${postText}\n${url}`;
 
-        shareTrailText.textContent = trail;
+        shareTrailText.textContent = postText;
         shareUrlText.textContent = url;
-        shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(postText)}&url=${encodeURIComponent(url)}`;
+        shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(fullText)}`;
 
         shareCopyTrailBtn.onclick = () => {
-            copyToClipboard(`${postText}\n${url}`, t.copiedTrail);
+            copyToClipboard(fullText, t.copiedTrail);
             closeShareModal();
         };
         shareCopyUrlBtn.onclick = () => {
