@@ -42,7 +42,6 @@ export const MESSAGES = {
         reshuffleHint: 'クリックすると別の候補を引き直します',
         backTo: (w) => `「${w}」へ戻る`,
         wikiLinkTitle: (w) => `Wikipediaで「${w}」を見る`,
-        footerSourcePrefix: '出典:',
         wikiHome: 'https://ja.wikipedia.org/',
         ccUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ja',
         relations: {
@@ -89,7 +88,6 @@ export const MESSAGES = {
         reshuffleHint: 'Click to shuffle related words',
         backTo: (w) => `Back to "${w}"`,
         wikiLinkTitle: (w) => `Read "${w}" on Wikipedia`,
-        footerSourcePrefix: 'Source:',
         wikiHome: 'https://en.wikipedia.org/',
         ccUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         relations: {
@@ -177,7 +175,6 @@ export function applyStaticTranslations(lang) {
     setText('loading-title', t.appTitle);
     setText('loading-status', t.loading);
 
-    setText('footer-source-prefix', t.footerSourcePrefix);
     setAttr('footer-wiki-link', 'href', t.wikiHome);
     setAttr('footer-cc-link', 'href', t.ccUrl);
 }

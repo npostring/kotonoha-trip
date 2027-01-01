@@ -90,12 +90,18 @@ html, body {
 }
 
 /* Brand */
-.brand {
+.brand-group {
     pointer-events: auto;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     justify-self: start;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     cursor: pointer;
     text-decoration: none;
     color: inherit;
@@ -105,6 +111,28 @@ html, body {
 
 .brand:hover {
     opacity: 1;
+}
+
+.brand-github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.brand-github svg {
+    width: 16px;
+    height: 16px;
+}
+
+.brand-github:hover {
+    color: #fff;
+    background: rgba(126, 232, 255, 0.12);
 }
 
 .brand-title {
@@ -279,6 +307,7 @@ html, body {
     border-radius: 999px;
     white-space: nowrap;
     flex-shrink: 0;
+    text-decoration: none;
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -435,7 +464,8 @@ html, body {
     z-index: 30;
     pointer-events: auto;
     text-align: center;
-    max-width: min(560px, 86vw);
+    width: max-content;
+    max-width: min(560px, calc(100vw - 32px));
     padding: 10px 22px;
     border-radius: 16px;
     background: rgba(4, 13, 26, 0.48);
@@ -825,9 +855,10 @@ html, body {
         grid-template-rows: auto auto;
         gap: 10px;
     }
-    .brand {
+    .brand-group {
         grid-column: 1;
         grid-row: 1;
+        gap: 6px;
     }
     .brand-title {
         font-size: 0.92rem;
@@ -858,13 +889,18 @@ html, body {
         padding: 5px 12px;
     }
     .focal-caption {
-        bottom: calc(40px + env(safe-area-inset-bottom));
-        max-width: 92vw;
-        padding: 8px 14px;
+        bottom: calc(44px + env(safe-area-inset-bottom));
+        width: calc(100vw - 24px);
+        max-width: 520px;
+        padding: 10px 16px;
+    }
+    .focal-caption-word {
+        font-size: 0.88rem;
+        margin-bottom: 3px;
     }
     .focal-caption-def {
-        font-size: 0.74rem;
-        line-height: 1.45;
+        font-size: 0.82rem;
+        line-height: 1.55;
     }
     .site-footer {
         font-size: 0.66rem;
@@ -876,12 +912,20 @@ html, body {
 }
 
 @media (max-width: 560px) {
+    .focal-caption {
+        bottom: calc(38px + env(safe-area-inset-bottom));
+    }
     .site-footer {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2px 12px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
         padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    }
+    .footer-credit {
+        font-size: 0.6rem;
     }
     .footer-spacer {
         display: none;
